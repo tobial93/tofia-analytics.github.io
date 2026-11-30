@@ -94,14 +94,18 @@
   // Herkunft des Besuchers fuer die anonyme Statistik: UTM-Parameter aus der Adresse
   // (z. B. ?utm_source=linkedin&utm_campaign=healthcheck) und der Hostname der verweisenden Seite.
   // Wird pro Tab in sessionStorage gemerkt, damit ein Neuladen die Herkunft nicht verliert.
+  // Stehen UTM-Parameter in der aktuellen Adresse, haben sie immer Vorrang vor der gemerkten Herkunft.
   var META = (function () {
     var key = "hc_meta", m = { utm_source: "", utm_medium: "", utm_campaign: "", referrer: "" };
-    try { var saved = sessionStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
     try {
       var p = new URLSearchParams(location.search);
       m.utm_source = p.get("utm_source") || ""; m.utm_medium = p.get("utm_medium") || ""; m.utm_campaign = p.get("utm_campaign") || "";
       if (document.referrer) { var h = new URL(document.referrer).hostname; if (h !== location.hostname) m.referrer = h; }
     } catch (e) {}
+    var hasUtm = m.utm_source || m.utm_medium || m.utm_campaign;
+    if (!hasUtm) {
+      try { var saved = sessionStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
+    }
     try { sessionStorage.setItem(key, JSON.stringify(m)); } catch (e) {}
     return m;
   })();
