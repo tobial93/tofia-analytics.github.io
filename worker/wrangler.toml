@@ -27,4 +27,4 @@ enabled = true
 [[d1_databases]]
 binding = "LEAD_DB"
 database_name = "tofia-leads"
-database_id = "HIER_DIE_ID_EINTRAGEN"
+database_id = "7e1dd57f-7498-4b82-be45-d60a3dd8335d"
