@@ -263,7 +263,7 @@
   /* Portfolio und Fallstudien */
   .page .wrap.wrap--wide { max-width: 1080px; }
   .pf__intro { max-width: 60ch; color: var(--text-muted); font-size: 18px; margin-bottom: 40px; }
-  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-bottom: 40px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; margin-bottom: 40px; }
   .pcard { border: 1px solid var(--rule); background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
   .pcard__img { display: block; background: var(--paper-alt); border-bottom: 1px solid var(--rule); aspect-ratio: 16 / 10; overflow: hidden; }
   .pcard__img img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
@@ -273,15 +273,28 @@
   .pcard__links { margin-top: auto; padding-top: 6px; display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
   .page .pcard__links a { color: var(--blue); text-decoration: none; }
   .page .pcard__links a:hover { text-decoration: underline; }
-  .cs { --text-light: var(--text-muted); --bg-light: var(--paper-alt); --primary: var(--blue); }
-  .cs .wrap { max-width: 860px; }
-  .cs h1 { font-size: clamp(30px, 5vw, 48px); }
-  .cs h3 { font-size: 17px; font-family: var(--display); margin: 26px 0 8px; }
-  .cs .case-study__meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
-  .cs .case-study__meta span { border: 1px solid var(--rule); padding: 5px 10px; font-family: var(--mono); font-size: 12.5px; }
-  .cs code { background: var(--paper-alt); padding: 2px 6px; font-family: var(--mono); font-size: .85em; }
-  .cs img { max-width: 100%; height: auto; }
-  .cs table { display: block; overflow-x: auto; }
+  .pcard .pcard__tag { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+  .pcard .pcard__tag--client { color: var(--blue); }
+
+  /* Fallstudien im Band-Design (Aufbau wie case-studies/monatsabschluss.html) */
+  .csx-back { display: inline-block; margin-bottom: 22px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; }
+  .csx-back:hover { color: var(--blue); }
+  .csx-h1 { font-size: clamp(30px, 5vw, 56px); margin-top: 14px; }
+  .csx-lead { margin-top: 26px; color: var(--text-muted); max-width: 46ch; }
+  .csx-text { max-width: 65ch; }
+  .csx-text + .csx-text { margin-top: 14px; }
+  .csx-list { max-width: 65ch; padding-left: 20px; display: grid; gap: 10px; }
+  .csx-cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .case__facts dt.csx-word { font-size: 26px; padding-top: 6px; }
+  .csx-fig { margin: 0 0 28px; background: var(--paper); border: 1px solid var(--rule); }
+  .csx-fig a { display: block; overflow-x: auto; }
+  .csx-fig img { display: block; width: 100%; min-width: 640px; height: auto; }
+  .csx-fig figcaption { padding: 12px 18px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .csx-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 6px 48px; margin-top: 18px; }
+  .csx-tech h3 { font-size: 17px; font-family: var(--display); margin: 22px 0 8px; }
+  .csx-tech ul { padding-left: 18px; display: grid; gap: 7px; margin: 0; }
+  .csx-tech li { color: var(--text-muted); font-size: 15px; }
+  .csx-tech code, .csx-list code { background: var(--paper); border: 1px solid var(--rule); padding: 1px 5px; font-family: var(--mono); font-size: .84em; overflow-wrap: anywhere; }
 
   /* Health Check */
   .hc-page .wrap { padding-block: 56px 90px; max-width: 760px; }

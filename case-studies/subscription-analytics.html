@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Subscription Analytics Platform | tofia analytics</title>
-<meta name="description" content="Case study: end-to-end data warehouse for a regional news publisher. BigQuery, dbt, GCP, Terraform. Three source systems, star schema, multi-touch attribution.">
+<title>Fallstudie: Subscription-Analytics für einen Nachrichtenverlag | tofia analytics</title>
+<meta name="description" content="Kundenprojekt, anonymisiert: Ein Data Warehouse verbindet Abo-, Tracking- und GA4-Daten eines regionalen Verlags und macht den Lesepfad vor jedem Abo sichtbar.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tofia analytics">
+<meta property="og:title" content="Fallstudie: Subscription-Analytics für einen Nachrichtenverlag">
+<meta property="og:description" content="Kundenprojekt, anonymisiert: Ein Data Warehouse verbindet Abo-, Tracking- und GA4-Daten eines regionalen Verlags und macht den Lesepfad vor jedem Abo sichtbar.">
+<meta property="og:url" content="https://tofia-analytics.com/case-studies/subscription-analytics.html">
+<meta property="og:image" content="https://tofia-analytics.com/img/dwh-architecture.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tofia-analytics.com/case-studies/subscription-analytics.html">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 <header class="top">
@@ -23,86 +32,139 @@
     </nav>
   </div>
 </header>
-<main class="page cs"><div class="wrap wrap--wide">
-
-        <a href="../portfolio.html" style="font-size: 0.9rem;">&larr; Zurück zum Portfolio</a>
-
-        <h1 style="margin-top: 24px;">Subscription Analytics Platform</h1>
-
-        <div class="case-study__meta">
-          <span>BigQuery</span>
-          <span>dbt</span>
-          <span>GCP</span>
-          <span>Terraform</span>
-          <span>Python</span>
+<main>
+<section class="band band--alt">
+  <div class="wrap">
+    <a class="csx-back" href="../portfolio.html">← Portfolio</a>
+    <div class="band__head">
+      <p class="mono">Fallstudie · Kundenprojekt</p>
+      <h1 class="csx-h1">Welche Artikel Abos bringen: zum ersten Mal sichtbar.</h1>
+      <p>Ein zentrales Data Warehouse für einen regionalen Nachrichtenverlag. Kundenprojekt, anonymisiert. Meine Rolle: Lead Data und Analytics Engineer.</p>
+    </div>
+    <div class="case" id="case">
+      <div class="case__main">
+        <div class="case__big" aria-label="Vom letzten Klick vor dem Abo zum ganzen Lesepfad">
+          <span class="case__from">Letzter Klick</span><span class="case__arrow" aria-hidden="true">→</span><span class="case__to">Ganzer Lesepfad</span>
         </div>
+        <p class="csx-lead">Statt nur den letzten Artikel vor dem Abo zu zählen, zeigt das Warehouse alle Artikel der 30 Tage davor, gewichtet nach fünf Modellen.</p>
+      </div>
+      <div class="case__flow">
+        <svg viewBox="0 0 420 210" role="img" aria-label="Drei Quellsysteme laufen in ein Data Warehouse, das Marketing, Redaktion und Leitung nutzen.">
+          <rect class="node" x="0" y="30" width="92" height="34"/><text class="ntext" x="46" y="50.5" text-anchor="middle">WordPress</text>
+          <path class="wire flowwire" pathLength="1" d="M92 47 C 130 47, 130 102, 164 102"/>
+          <rect class="node" x="0" y="85" width="92" height="34"/><text class="ntext" x="46" y="105.5" text-anchor="middle">Tracking</text>
+          <path class="wire flowwire" pathLength="1" d="M92 102 C 130 102, 130 102, 164 102"/>
+          <rect class="node" x="0" y="140" width="92" height="34"/><text class="ntext" x="46" y="160.5" text-anchor="middle">GA4</text>
+          <path class="wire flowwire" pathLength="1" d="M92 157 C 130 157, 130 102, 164 102"/>
+          <rect class="node node--fill" x="164" y="80" width="92" height="44"/><text class="ntext ntext--on" x="210" y="105.5" text-anchor="middle">Warehouse</text>
+          <path class="wire flowwire" pathLength="1" d="M256 102 C 290 102, 290 47, 328 47"/>
+          <rect class="node" x="328" y="30" width="92" height="34"/><text class="ntext" x="374" y="50.5" text-anchor="middle">Marketing</text>
+          <path class="wire flowwire" pathLength="1" d="M256 102 C 290 102, 290 102, 328 102"/>
+          <rect class="node" x="328" y="85" width="92" height="34"/><text class="ntext" x="374" y="105.5" text-anchor="middle">Redaktion</text>
+          <path class="wire flowwire" pathLength="1" d="M256 102 C 290 102, 290 157, 328 157"/>
+          <rect class="node" x="328" y="140" width="92" height="34"/><text class="ntext" x="374" y="160.5" text-anchor="middle">Leitung</text>
+          <text class="ncap" x="0" y="200">3 Quellen</text><text class="ncap" x="164" y="200">1 Modell</text><text class="ncap" x="328" y="200">3 Teams</text>
+        </svg>
+      </div>
+      <dl class="case__facts">
+        <div><dt>3</dt><dd>Quellsysteme in einem Data Warehouse</dd></div>
+        <div><dt>30 Tage</dt><dd>Lesepfad vor jedem Abschluss nachvollziehbar</dd></div>
+        <div><dt class="csx-word">unter 40 $</dt><dd>Cloud-Kosten, um zwei Jahre Historie nachzuladen</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-        <table style="width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: 0.9rem;">
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Sector</td>
-            <td style="padding: 8px 0;">Digital Publishing</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Role</td>
-            <td style="padding: 8px 0;">Lead Data / Analytics Engineer</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Stack</td>
-            <td style="padding: 8px 0;">GCP (BigQuery, Cloud Run, Cloud Workflows, GCS), dbt, Terraform, Python</td>
-          </tr>
-        </table>
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Ausgangslage</p>
+      <h2>Drei Systeme, die nichts voneinander wissen.</h2>
+    </div>
+    <p class="csx-text">Ein regionaler Nachrichtenverlag verkauft Abos über WordPress und WooCommerce. Server-seitiges Tracking läuft über einen externen Partner in BigQuery, Marketing-Tracking über GA4 in einem eigenen GCP-Projekt.</p>
+    <p class="csx-text">Die drei Systeme waren nicht verbunden. Das Marketing wusste nicht, welche Artikel zu Abos führen, die Redaktion nicht, welche Themen Abonnenten halten, und die Geschäftsführung hatte keine gemeinsamen Tageszahlen.</p>
+  </div>
+</section>
 
-        <figure style="margin: 0 0 40px;">
-          <img src="../img/dwh-architecture.jpg" alt="Subscription Analytics DWH architecture overview" class="lightbox-trigger" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); cursor: zoom-in;">
-          <figcaption style="font-size: 0.8rem; color: var(--text-light); margin-top: 8px; text-align: center;">Architecture overview: GCP · BigQuery · dbt · Terraform, nightly @ 05:00 Berlin</figcaption>
-        </figure>
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Vorgehen</p>
+      <h2>Alle Quellen täglich in ein gemeinsames Modell.</h2>
+    </div>
+    <ul class="csx-list">
+      <li>Jeden Morgen werden drei Quellen geladen: Abo- und Bestelldaten aus der WordPress-Datenbank, Seitenaufrufe vom Tracking-Partner und Events aus GA4.</li>
+      <li>Für die WordPress-Datenbank gab es keine Schnittstelle. Dafür entstand ein Abruf per MySQL über SSH mit fester ausgehender IP-Adresse, die der Hoster freigeben kann.</li>
+      <li>Die Daten laufen durch drei Schichten (Bronze, Silver, Gold) und landen in einem Sternschema mit fünf Faktentabellen.</li>
+      <li>Alles ist per Terraform aufgebaut: drei gleiche Umgebungen (dev, stg, prd) und ein eigener Ablauf zum Nachladen historischer Daten.</li>
+    </ul>
+  </div>
+</section>
 
-        <h2>The Challenge</h2>
-        <p>A regional news publisher runs its subscription platform on WordPress and WooCommerce. Server-side tracking runs through an external tracking partner via cross-project BigQuery in the EU region. Marketing tracking runs through GA4 in a separate GCP project. These three systems were operationally disconnected: marketing had no visibility into which articles drove subscriptions; editorial had no data on which topics retained subscribers; management had no unified daily metrics.</p>
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Ergebnis</p>
+      <h2>Der Weg zum Abo wird sichtbar.</h2>
+    </div>
+    <ul class="csx-list">
+      <li>Die tägliche Pipeline läuft seit dem Start stabil.</li>
+      <li>Marketing, Redaktion und Geschäftsführung greifen über eigene Lesezugänge auf die Tabellen zu, auch aus ihren BI-Tools.</li>
+      <li>Zwei Jahre Tracking-Historie wurden in einem Durchgang nachgeladen, für unter 40 $ Cloud-Kosten.</li>
+      <li>Erste Erkenntnis fürs Marketing: Der komplette Lesepfad vor einem Abo ist zum ersten Mal sichtbar. Mit Single-Touch-Attribution war er verborgen.</li>
+    </ul>
+    <p class="csx-cta"><a class="btn" href="../contact.html">Ähnliches Projekt besprechen</a><a class="btn btn--line" href="../health-check.html">Health Check starten</a></p>
+  </div>
+</section>
 
-        <h2>The Requirement</h2>
-        <p>Build a central data warehouse that daily:</p>
-        <ol style="padding-left: 20px; margin: 12px 0;">
-          <li style="margin-bottom: 8px;">Reads subscription data from the WordPress DB (orders, subscriptions, custom fields)</li>
-          <li style="margin-bottom: 8px;">Pulls server-side pageviews from the tracking partner (cross-region)</li>
-          <li style="margin-bottom: 8px;">Syncs GA4 events from the external tracking project</li>
-          <li style="margin-bottom: 8px;">Joins these sources in a star schema delivering conversion attribution, engagement metrics, and daily KPIs</li>
-          <li>Exposes stable SQL tables to internal stakeholders (marketing, editorial, management) and external BI tools via read-only service accounts</li>
-        </ol>
-
-        <h2>Architecture</h2>
-        <p>Medallion pattern (Bronze / Silver / Gold) on BigQuery, orchestrated via Cloud Workflows with a daily Cloud Scheduler trigger.</p>
-        <ul>
-          <li><strong>Bronze</strong>:Raw data as Parquet in GCS, with BigQuery External Tables on top. Append-only via retention policies in stg/prd.</li>
-          <li><strong>Silver</strong>:1:1 staging models plus pivot/denormalization via dbt. Pre-aggregation dimensions for expensive joins.</li>
-          <li><strong>Gold</strong>:Star schema with 5 fact tables (Conversions, Daily Metrics, Subscription Funnel, Article Engagement, Multi-Touch Attribution Paths). Incremental materialization with insert-overwrite partitioning.</li>
-        </ul>
-        <p>Cross-region and cross-project data is pulled via a dedicated service account setup with minimal IAM bindings. One source had no API (legacy WordPress DB): a MySQL-via-SSH fetcher was built with a VPC connector and static egress IP so the hosting provider can maintain a reliable IP whitelist.</p>
-
-        <h2>Highlights</h2>
-        <ul>
-          <li><strong>Three-tier article attribution</strong>:Server-side tracking as primary source, WordPress paywall plugin as fallback, GA4 event param as historical tier-3 source. Clearly higher attribution coverage than any single source on its own.</li>
-          <li><strong>Multi-touch attribution fact table</strong>:Per-touchpoint expansion of each conversion over a 30-day trace window. Five attribution weightings (first-touch, last-touch, linear, time-decay, U-shaped) stored as denormalized columns, directly usable in Looker and Power BI.</li>
-          <li><strong>Buying impulse clustering</strong>:Conversions counted per 60-minute cluster rather than per order, which overstates due to failed payment retries.</li>
-          <li><strong>Watermark and run registry</strong>:Custom registry enables reprocessing of individual days and dependency checks for downstream models.</li>
-          <li><strong>Infrastructure as code</strong>:Fully in Terraform. Three identical environments (dev/stg/prd) plus a dedicated backfill workflow.</li>
-          <li><strong>Data quality</strong>:dbt tests plus Elementary with a Slack webhook for schema drift and freshness alerts.</li>
-        </ul>
-
-        <h2>Results</h2>
-        <ul>
-          <li>Daily pipeline has run stably since go-live</li>
-          <li>BI access via read-only service accounts for three stakeholder groups</li>
-          <li>Full tracking history backfill (2 years) completed in one session for under $40 GCP cost</li>
-          <li>First marketing insights from the multi-touch model: the full reading path before a subscription is visible for the first time. Single-touch attribution had hidden it entirely.</li>
-        </ul>
-
-        <div style="margin-top: 48px; text-align: center;">
-          <a href="../contact.html" class="btn">Ähnliches Projekt besprechen</a>
-          <a href="../portfolio.html" class="btn btn--outline" style="color: var(--primary); border-color: var(--primary); margin-left: 12px;">Back to Portfolio</a>
-        </div>
-
-      </div></main>
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Technik im Detail</p>
+      <h2>Für alle, die es genau wissen wollen.</h2>
+    </div>
+    <figure class="csx-fig">
+      <a href="../img/dwh-architecture.jpg" target="_blank" rel="noopener"><img src="../img/dwh-architecture.jpg" alt="Architektur des Subscription-Analytics-Warehouse auf GCP: Quellsysteme, Ingestion, Bronze, Silver, Gold, Nutzer" loading="lazy" width="1426" height="761"></a>
+      <figcaption>Architektur: GCP, BigQuery, dbt und Terraform, täglich um 5 Uhr · Klicken zum Vergrößern</figcaption>
+    </figure>
+    <div class="techs"><span class="tech">BigQuery</span><span class="tech">dbt</span><span class="tech">Cloud Run</span><span class="tech">Cloud Workflows</span><span class="tech">Terraform</span><span class="tech">Python</span></div>
+    <div class="csx-tech">
+      <div>
+        <h3>Architektur</h3>
+        <ul class="">
+      <li>Medallion-Schema auf BigQuery, gesteuert über Cloud Workflows mit täglichem Start durch Cloud Scheduler.</li>
+      <li><strong>Bronze:</strong> Rohdaten als Parquet in Cloud Storage, darüber External Tables. In stg und prd nur anhängend.</li>
+      <li><strong>Silver:</strong> Staging-Modelle eins zu eins zur Quelle, dazu Pivot und Denormalisierung in dbt.</li>
+      <li><strong>Gold:</strong> Sternschema mit fünf Faktentabellen (Conversions, Tageskennzahlen, Abo-Funnel, Artikel-Engagement, Multi-Touch-Pfade), inkrementell per insert-overwrite.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Besonderheiten</h3>
+        <ul class="">
+      <li><strong>Artikelzuordnung in drei Stufen:</strong> Tracking-Partner zuerst, Paywall-Plugin als Ersatz, GA4 für die Historie. Deutlich mehr Abos lassen sich einem Artikel zuordnen als mit einer Quelle allein.</li>
+      <li><strong>Multi-Touch-Attribution:</strong> jeder Kontakt der 30 Tage vor einem Abo als eigene Zeile, mit fünf Gewichtungen (first-touch, last-touch, linear, time-decay, U-förmig) direkt als Spalten für Looker und Power BI.</li>
+      <li><strong>Kaufimpulse statt Bestellungen:</strong> Abschlüsse werden pro 60-Minuten-Fenster gezählt, weil wiederholte Zahlungsversuche sonst mehrere Bestellungen erzeugen.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Betrieb und Qualität</h3>
+        <ul class="">
+      <li>Eigene Watermark- und Lauf-Registrierung: Einzelne Tage lassen sich neu verarbeiten, abhängige Modelle starten erst, wenn ihre Quellen fertig sind.</li>
+      <li>dbt-Tests und Elementary mit Slack-Benachrichtigung bei Schemaänderungen und veralteten Daten.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Zugriff und Sicherheit</h3>
+        <ul class="">
+      <li>Eigene Service Accounts mit minimalen Rechten für Daten aus anderen Projekten und Regionen.</li>
+      <li>Lesezugänge für interne Teams und externe BI-Tools.</li>
+      <li>VPC-Connector mit statischer ausgehender IP für die Datenbank hinter der Firewall des Hosters, Zugangsdaten im Secret Manager.</li>
+    </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 <footer class="foot">
   <div class="wrap">
     <div>© 2026 tofia analytics · Berlin</div>
@@ -116,21 +178,13 @@
       <a href="../impressum.html">Impressum</a>
       <a href="../datenschutz.html">Datenschutz</a>
     </div>
+    <p class="foot__note">Alle genannten Marken und Logos gehören ihren jeweiligen Inhabern. Es besteht keine Partnerschaft und keine Empfehlung durch die genannten Unternehmen.</p>
   </div>
 </footer>
-<!-- Lightbox -->
-  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:1000; align-items:center; justify-content:center; cursor:zoom-out;" onclick="this.style.display='none'">
-    <img id="lightbox-img" src="" alt="" style="max-width:95vw; max-height:92vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.6);">
-  </div>
-
-  <script>
-    document.querySelectorAll('.lightbox-trigger').forEach(function(img) {
-      img.addEventListener('click', function() {
-        document.getElementById('lightbox-img').src = this.src;
-        document.getElementById('lightbox-img').alt = this.alt;
-        document.getElementById('lightbox').style.display = 'flex';
-      });
-    });
-  </script>
+<script>
+(function(){var el=document.getElementById("case");if(!el)return;
+if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){el.classList.add("in");io.disconnect();}});},{threshold:.3});io.observe(el);})();
+</script>
 </body>
 </html>

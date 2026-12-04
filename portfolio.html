@@ -27,33 +27,46 @@
   <div class="wrap wrap--wide">
     <p class="mono">Portfolio</p>
     <h1>Ausgewählte Projekte.</h1>
-    <p class="pf__intro">Drei Plattformen, an denen sich zeigt, wie ich arbeite: sauber gebaut, dokumentiert und so übergeben, dass Ihr Team sie versteht. Die Fallstudien sind auf Englisch.</p>
+    <p class="pf__intro">Vier Projekte, an denen sich zeigt, wie ich arbeite: zwei für Kunden, anonymisiert, und zwei Eigenprojekte mit offenem Code. Sauber gebaut, dokumentiert und so übergeben, dass Ihr Team sie versteht.</p>
     <div class="pgrid">
     <article class="pcard">
-      <a class="pcard__img" href="case-studies/nyc-taxi-lakehouse.html"><img src="img/nyc-taxi-architecture.png" alt="Architektur: NYC Taxi Analytics Lakehouse" loading="lazy"></a>
+      <a class="pcard__img" href="case-studies/monatsabschluss.html"><img src="img/og/praxis-monatsabschluss.png" alt="Monatsabschluss: von zwei Tagen auf zwei Stunden" loading="lazy"></a>
       <div class="pcard__body">
+        <p class="pcard__tag pcard__tag--client">Kundenprojekt</p>
+        <div class="techs"><span class="tech">Finanzen</span><span class="tech">7 Quellsysteme</span><span class="tech">Automatisierung</span></div>
+        <h2>Monatsabschluss: von zwei Tagen auf zwei Stunden</h2>
+        <p>Sieben Tochtergesellschaften, ein Controller, zwei Tage Handarbeit pro Monat. Heute läuft der Abschluss automatisch in zwei Stunden.</p>
+        <div class="pcard__links"><a href="case-studies/monatsabschluss.html">Fallstudie lesen</a></div>
+      </div>
+    </article>
+    <article class="pcard">
+      <a class="pcard__img" href="case-studies/subscription-analytics.html"><img src="img/dwh-architecture.jpg" alt="Architektur: Subscription-Analytics-Plattform" loading="lazy"></a>
+      <div class="pcard__body">
+        <p class="pcard__tag pcard__tag--client">Kundenprojekt</p>
+        <div class="techs"><span class="tech">BigQuery</span><span class="tech">dbt</span><span class="tech">GCP</span><span class="tech">Terraform</span></div>
+        <h2>Subscription-Analytics für einen Nachrichtenverlag</h2>
+        <p>Drei Quellsysteme in einem Data Warehouse. Zum ersten Mal ist sichtbar, welche Artikel in den 30 Tagen vor einem Abo gelesen wurden.</p>
+        <div class="pcard__links"><a href="case-studies/subscription-analytics.html">Fallstudie lesen</a></div>
+      </div>
+    </article>
+    <article class="pcard">
+      <a class="pcard__img" href="case-studies/nyc-taxi-lakehouse.html"><img src="img/nyc-taxi-architecture.png" alt="Architektur: NYC Taxi Lakehouse" loading="lazy"></a>
+      <div class="pcard__body">
+        <p class="pcard__tag">Eigenprojekt · Open Source</p>
         <div class="techs"><span class="tech">Airflow</span><span class="tech">Databricks</span><span class="tech">Delta Lake</span><span class="tech">Azure</span></div>
-        <h2>NYC Taxi Analytics Lakehouse</h2>
-        <p>Batch-Pipeline auf Azure: Airflow lädt monatlich den öffentlichen NYC-TLC-Datensatz, Databricks transformiert ihn in Bronze-, Silver- und Gold-Schichten auf Delta Lake.</p>
+        <h2>NYC Taxi Lakehouse auf Azure</h2>
+        <p>Aus monatlich 3 GB Rohdaten werden automatisch zwei Tabellen, die jedes BI-Tool direkt lesen kann.</p>
         <div class="pcard__links"><a href="case-studies/nyc-taxi-lakehouse.html">Fallstudie lesen</a><a href="https://github.com/tobial93/nyc-taxi-lakehouse" target="_blank" rel="noopener noreferrer">Code auf GitHub</a></div>
       </div>
     </article>
     <article class="pcard">
       <a class="pcard__img" href="case-studies/streaming-pipeline.html"><img src="img/streaming-pipeline-architecture.png" alt="Architektur: Echtzeit-Event-Pipeline für E-Commerce" loading="lazy"></a>
       <div class="pcard__body">
+        <p class="pcard__tag">Eigenprojekt · Open Source</p>
         <div class="techs"><span class="tech">Pub/Sub</span><span class="tech">Cloud Run</span><span class="tech">BigQuery</span><span class="tech">dbt</span></div>
         <h2>Echtzeit-Event-Pipeline für E-Commerce</h2>
-        <p>Streaming-Pipeline auf GCP: Clickstream-Events laufen über Pub/Sub und Cloud Run nach BigQuery, dbt rechnet daraus Funnel und Sitzungs-Conversion.</p>
+        <p>Klick- und Kaufdaten eines Onlineshops landen in Sekunden im Data Warehouse, Funnel und Umsatz aktualisieren sich alle fünf Minuten.</p>
         <div class="pcard__links"><a href="case-studies/streaming-pipeline.html">Fallstudie lesen</a><a href="https://github.com/tobial93/streaming-ecommerce-pipeline" target="_blank" rel="noopener noreferrer">Code auf GitHub</a></div>
-      </div>
-    </article>
-    <article class="pcard">
-      <a class="pcard__img" href="case-studies/subscription-analytics.html"><img src="img/dwh-architecture.jpg" alt="Architektur: Subscription-Analytics-Plattform" loading="lazy"></a>
-      <div class="pcard__body">
-        <div class="techs"><span class="tech">BigQuery</span><span class="tech">dbt</span><span class="tech">GCP</span><span class="tech">Terraform</span></div>
-        <h2>Subscription-Analytics-Plattform</h2>
-        <p>Komplettes Data Warehouse für einen regionalen Nachrichtenverlag: drei Quellsysteme im Sternschema, Multi-Touch-Attribution über 30 Tage.</p>
-        <div class="pcard__links"><a href="case-studies/subscription-analytics.html">Fallstudie lesen</a></div>
       </div>
     </article>
     </div>

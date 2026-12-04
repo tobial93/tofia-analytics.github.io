@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Real-time E-commerce Event Pipeline | tofia analytics</title>
-<meta name="description" content="Case study: real-time e-commerce event pipeline on GCP. Pub/Sub, Cloud Run, BigQuery, dbt, Terraform. Streaming clickstream with session-grain conversion deduplication.">
+<title>Fallstudie: Echtzeit-Event-Pipeline für E-Commerce | tofia analytics</title>
+<meta name="description" content="Eigenprojekt: Klick- und Kaufdaten eines Onlineshops landen in Sekunden in BigQuery, Funnel und Umsatz aktualisieren sich alle fünf Minuten. Pub/Sub, Cloud Run, dbt, Terraform.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tofia analytics">
+<meta property="og:title" content="Fallstudie: Echtzeit-Event-Pipeline für E-Commerce">
+<meta property="og:description" content="Eigenprojekt: Klick- und Kaufdaten eines Onlineshops landen in Sekunden in BigQuery, Funnel und Umsatz aktualisieren sich alle fünf Minuten. Pub/Sub, Cloud Run, dbt, Terraform.">
+<meta property="og:url" content="https://tofia-analytics.com/case-studies/streaming-pipeline.html">
+<meta property="og:image" content="https://tofia-analytics.com/img/streaming-pipeline-architecture.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tofia-analytics.com/case-studies/streaming-pipeline.html">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 <header class="top">
@@ -23,99 +32,167 @@
     </nav>
   </div>
 </header>
-<main class="page cs"><div class="wrap wrap--wide">
-
-        <a href="../portfolio.html" style="font-size: 0.9rem;">&larr; Zurück zum Portfolio</a>
-
-        <h1 style="margin-top: 24px;">Real-time E-commerce Event Pipeline</h1>
-
-        <div class="case-study__meta">
-          <span>Pub/Sub</span>
-          <span>Cloud Run</span>
-          <span>BigQuery</span>
-          <span>dbt</span>
-          <span>Terraform</span>
-          <span>Python</span>
+<main>
+<section class="band band--alt">
+  <div class="wrap">
+    <a class="csx-back" href="../portfolio.html">← Portfolio</a>
+    <div class="band__head">
+      <p class="mono">Fallstudie · Eigenprojekt</p>
+      <h1 class="csx-h1">Shop-Daten in Minuten statt am nächsten Morgen.</h1>
+      <p>Eine Streaming-Pipeline auf Google Cloud für Klick- und Kaufdaten eines Onlineshops. Eigenprojekt, vollständig nachbaubar und Open Source.</p>
+    </div>
+    <div class="case" id="case">
+      <div class="case__main">
+        <div class="case__big" aria-label="Vom Stand von gestern zu Kennzahlen, die höchstens fünf Minuten alt sind">
+          <span class="case__from">Stand von gestern</span><span class="case__arrow" aria-hidden="true">→</span><span class="case__to">5 Minuten</span>
         </div>
-
-        <table style="width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: 0.9rem;">
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Type</td>
-            <td style="padding: 8px 0;">Portfolio project, fully reproducible and open source</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Stack</td>
-            <td style="padding: 8px 0;">GCP (Pub/Sub, Cloud Run, BigQuery), dbt, Terraform, Python (FastAPI, Pydantic)</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Source</td>
-            <td style="padding: 8px 0;"><a href="https://github.com/tobial93/streaming-ecommerce-pipeline" target="_blank">github.com/tobial93/streaming-ecommerce-pipeline &rarr;</a></td>
-          </tr>
-        </table>
-
-        <figure style="margin: 0 0 40px;">
-          <img src="../img/streaming-pipeline-architecture.png" alt="Real-time E-commerce Event Pipeline architecture" id="arch-img" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); cursor: zoom-in;">
-          <figcaption style="margin-top: 10px; font-size: 0.8rem; color: var(--text-light); text-align: center;">Architecture overview: Producer to Pub/Sub, Cloud Run consumer, BigQuery raw layer, dbt marts, BI tools. Click to enlarge.</figcaption>
-        </figure>
-
-        <h2>The Problem</h2>
-        <p>Most e-commerce analytics pipelines are batch: orders land in a database, a nightly job loads them into a warehouse, and the dashboard reflects yesterday's reality. That works until you need to catch a payment failure surge at 11 PM, act on a spike in cart abandonments before a flash sale ends, or measure the real conversion impact of a real-time promotion.</p>
-        <p>This project demonstrates a streaming alternative: events flow from the frontend into BigQuery within seconds, and aggregated metrics refresh every five minutes via dbt.</p>
-
-        <h2>Architecture</h2>
-        <p>The pipeline has three layers: ingestion, storage, and transformation.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Ingestion</h3>
-        <p>A Python producer generates synthetic clickstream events at configurable throughput (10-100 events/second) and publishes them to a Pub/Sub topic. Four event types follow realistic funnel weights: <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">page_view</code> (70%), <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">add_to_cart</code> (15%), <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">begin_checkout</code> (10%), <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">purchase</code> (5%). Sessions rotate after a random number of events to simulate real browsing behaviour; 30% of sessions are anonymous.</p>
-        <p>Pub/Sub delivers messages via a push subscription to the Cloud Run consumer, authenticated with OIDC tokens. A dead-letter topic receives messages that fail five consecutive delivery attempts.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Consumer</h3>
-        <p>The Cloud Run service is a FastAPI application. Each push delivery is a base64-encoded Pub/Sub message; the consumer decodes it, validates it with a Pydantic model, and writes to BigQuery. Two failure modes are handled differently:</p>
-        <ul>
-          <li><strong>Malformed or invalid messages</strong> return HTTP 200 (acknowledged and discarded) to prevent poison-pill redelivery loops.</li>
-          <li><strong>Transient BigQuery errors</strong> return HTTP 500 so Pub/Sub retries with exponential backoff.</li>
-        </ul>
-        <p>Cloud Run scales from 0 to 10 instances automatically. At low throughput it costs nothing; at high throughput it scales within seconds.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Storage</h3>
-        <p>The BigQuery <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">raw_events</code> table is partitioned by day on <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">event_timestamp</code> and clustered on <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">event_type</code> and <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">session_id</code>. Partition pruning and clustering together reduce bytes scanned significantly for the common query patterns (time-range + event type filters).</p>
-
-        <h2>dbt Transformation Layer</h2>
-        <p>Three mart models run on a 5-minute Cloud Scheduler trigger:</p>
-        <ul>
-          <li><strong>fct_events_5min:</strong> 5-minute tumbling window aggregates covering event counts, revenue, unique sessions and users per event type and category. The primary feed for near-real-time dashboards.</li>
-          <li><strong>fct_funnel_hourly:</strong> Hourly conversion funnel with step-by-step rates: view-to-cart, cart-to-checkout, checkout-to-purchase, and overall conversion. Uses <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">SAFE_DIVIDE</code> throughout to avoid division-by-zero errors on sparse hours.</li>
-          <li><strong>fct_session_conversions:</strong> Session-grain conversion analysis. One row per session, not per order.</li>
-        </ul>
-
-        <h2>Session-grain Conversion Deduplication</h2>
-        <p>Counting purchases per WooCommerce order overstates conversions. A customer whose payment is declined and retried three times produces three orders but one conversion. The same problem appears in subscription billing systems, and the same fix applies: group events by session before counting.</p>
-        <p><code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">fct_session_conversions</code> groups by <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">session_id</code> and takes <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">MAX(CASE WHEN event_type = 'purchase' THEN 1 ELSE 0 END)</code> — one binary flag per session, regardless of how many order events it contains.</p>
-
-        <h2>Infrastructure</h2>
-        <p>Everything is Terraform-managed with dev and prd environments sharing the same module configuration. Key resources:</p>
-        <ul>
-          <li>Pub/Sub topic and push subscription with dead-letter policy and exponential backoff retry</li>
-          <li>Cloud Run service with startup health probe, resource limits, and min/max instance scaling</li>
-          <li>BigQuery dataset and <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">raw_events</code> table with deletion protection enabled in prd</li>
-          <li>Three service accounts with minimal IAM bindings: producer (pubsub.publisher), consumer (bigquery.dataEditor + bigquery.jobUser), Pub/Sub invoker (run.invoker)</li>
-          <li>GCS backend for remote Terraform state</li>
-        </ul>
-
-        <h2>Production Enhancements</h2>
-        <ul>
-          <li>Replace streaming inserts with the <strong>BigQuery Storage Write API committed stream</strong> for exactly-once delivery guarantees</li>
-          <li>Add Elementary with Slack webhook for schema drift and freshness alerts on the dbt layer</li>
-          <li>Add Artifact Registry to Terraform for versioned consumer image management</li>
-          <li>Extend the producer to replay historical event logs for backfill scenarios</li>
-        </ul>
-
-        <div style="margin-top: 48px; text-align: center;">
-          <a href="https://github.com/tobial93/streaming-ecommerce-pipeline" target="_blank" class="btn">Code auf GitHub</a>
-          <a href="../contact.html" class="btn btn--line">Ähnliches Projekt besprechen</a>
+        <div class="bars">
+          <div class="bar">
+            <div class="bar__label"><span>Batch, nächtlich</span><span>bis 24 Stunden alt</span></div>
+            <div class="bar__track"><div class="bar__fill bar__fill--before" style="--w:100%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar__label"><span>Streaming</span><span>höchstens 5 Minuten alt</span></div>
+            <div class="bar__track"><div class="bar__fill bar__fill--after" style="--w:0.35%"></div></div>
+          </div>
+          <p class="mono bars__scale">Im Maßstab: 24 Stunden</p>
         </div>
+        <p class="csx-lead">Events kommen in Sekunden im Data Warehouse an, Funnel und Umsatz rechnet dbt alle fünf Minuten neu.</p>
+      </div>
+      <div class="case__flow">
+        <svg viewBox="0 0 422 170" role="img" aria-label="Events laufen vom Shop über Pub/Sub und Cloud Run nach BigQuery, dbt rechnet daraus Kennzahlen.">
+          <rect class="node" x="0" y="80" width="70" height="40"/><text class="ntext" x="35" y="103.5" text-anchor="middle">Shop</text>
+          <text class="ncap" x="0" y="150">Events</text>
+          <path class="wire flowwire" pathLength="1" d="M70 100 H88"/>
+          <rect class="node" x="88" y="80" width="70" height="40"/><text class="ntext" x="123" y="103.5" text-anchor="middle">Pub/Sub</text>
+          <text class="ncap" x="88" y="150">Puffer</text>
+          <path class="wire flowwire" pathLength="1" d="M158 100 H176"/>
+          <rect class="node" x="176" y="80" width="70" height="40"/><text class="ntext" x="211" y="103.5" text-anchor="middle">Cloud Run</text>
+          <text class="ncap" x="176" y="150">Prüfung</text>
+          <path class="wire flowwire" pathLength="1" d="M246 100 H264"/>
+          <rect class="node node--fill" x="264" y="80" width="70" height="40"/><text class="ntext ntext--on" x="299" y="103.5" text-anchor="middle">BigQuery</text>
+          <text class="ncap" x="264" y="150">Speicher</text>
+          <path class="wire flowwire" pathLength="1" d="M334 100 H352"/>
+          <rect class="node" x="352" y="80" width="70" height="40"/><text class="ntext" x="387" y="103.5" text-anchor="middle">dbt</text>
+          <text class="ncap" x="352" y="150">Kennzahlen</text>
+          <path class="wire wire--dash" d="M0 62 H334"/><text class="ncap" x="0" y="52">Sekunden</text>
+          <path class="wire wire--dash" d="M352 62 H422"/><text class="ncap" x="352" y="52">5 Min.</text>
+        </svg>
+      </div>
+      <dl class="case__facts">
+        <div><dt class="csx-word">Sekunden</dt><dd>bis ein Klick in BigQuery ankommt</dd></div>
+        <div><dt>5 Min.</dt><dd>bis Funnel und Umsatz aktualisiert sind</dd></div>
+        <div><dt class="csx-word">0 bis 10</dt><dd>Instanzen je nach Last, ohne Last keine Rechenkosten</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-      </div></main>
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Ausgangslage</p>
+      <h2>Das Dashboard zeigt den Stand von gestern.</h2>
+    </div>
+    <p class="csx-text">Die meisten Shop-Auswertungen laufen im Batch: Bestellungen landen in einer Datenbank, nachts lädt ein Job sie ins Data Warehouse, morgens steht der Stand von gestern im Dashboard.</p>
+    <p class="csx-text">Das reicht, bis man um 23 Uhr eine Häufung fehlgeschlagener Zahlungen erkennen, während eines Flash Sales auf Kaufabbrüche reagieren oder die Wirkung einer laufenden Aktion messen will.</p>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Vorgehen</p>
+      <h2>Events direkt vom Shop ins Data Warehouse.</h2>
+    </div>
+    <ul class="csx-list">
+      <li>Ein Python-Generator erzeugt realistische Klickdaten (Seitenaufruf, Warenkorb, Checkout, Kauf) mit 10 bis 100 Events pro Sekunde und schickt sie an Pub/Sub.</li>
+      <li>Ein Dienst auf Cloud Run prüft jedes Event und schreibt es nach BigQuery. Fehlerhafte Events werden aussortiert, statt die Pipeline zu blockieren. Bei vorübergehenden Fehlern wird automatisch wiederholt.</li>
+      <li>dbt rechnet alle fünf Minuten die Kennzahlen neu: Events und Umsatz im 5-Minuten-Takt, den Funnel pro Stunde und die Conversion pro Sitzung.</li>
+      <li>Die gesamte Infrastruktur entsteht per Terraform, in einer Test- und einer Produktivumgebung.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Ergebnis</p>
+      <h2>Kennzahlen, die stimmen, fast in Echtzeit.</h2>
+    </div>
+    <ul class="csx-list">
+      <li><strong>Funnel mit Quote pro Schritt:</strong> Ansicht zu Warenkorb, Warenkorb zu Checkout, Checkout zu Kauf.</li>
+      <li><strong>Conversion pro Sitzung statt pro Bestellung:</strong> Wer nach einer abgelehnten Zahlung dreimal neu bestellt, zählt einmal. Sonst wirkt die Conversion höher, als sie ist.</li>
+      <li><strong>Kosten wachsen mit der Last:</strong> Cloud Run skaliert von null bis zehn Instanzen, BigQuery liest dank Partitionierung und Clustering nur die nötigen Daten.</li>
+    </ul>
+    <p class="csx-cta"><a class="btn" href="https://github.com/tobial93/streaming-ecommerce-pipeline" target="_blank" rel="noopener noreferrer">Code auf GitHub</a><a class="btn btn--line" href="../contact.html">Ähnliches Projekt besprechen</a></p>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Technik im Detail</p>
+      <h2>Für alle, die es genau wissen wollen.</h2>
+    </div>
+    <figure class="csx-fig">
+      <a href="../img/streaming-pipeline-architecture.png" target="_blank" rel="noopener"><img src="../img/streaming-pipeline-architecture.png" alt="Architektur der Echtzeit-Pipeline: Producer, Pub/Sub, Cloud-Run-Consumer, BigQuery-Rohschicht, dbt-Marts, BI-Tools" loading="lazy" width="1596" height="833"></a>
+      <figcaption>Architektur: Pub/Sub, Cloud Run, BigQuery und dbt · Klicken zum Vergrößern</figcaption>
+    </figure>
+    <div class="techs"><span class="tech">Pub/Sub</span><span class="tech">Cloud Run</span><span class="tech">BigQuery</span><span class="tech">dbt</span><span class="tech">Terraform</span><span class="tech">Python</span></div>
+    <div class="csx-tech">
+      <div>
+        <h3>Datenerzeugung</h3>
+        <ul class="">
+      <li>Vier Event-Typen mit realistischen Anteilen: <code>page_view</code> 70 %, <code>add_to_cart</code> 15 %, <code>begin_checkout</code> 10 %, <code>purchase</code> 5 %.</li>
+      <li>Sitzungen wechseln nach einer zufälligen Zahl von Events, 30 % der Sitzungen sind anonym.</li>
+      <li>Pub/Sub liefert per Push-Abo an Cloud Run, abgesichert mit OIDC-Token. Nach fünf Fehlversuchen landet eine Nachricht im Dead-Letter-Topic.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Consumer</h3>
+        <ul class="">
+      <li>FastAPI-Anwendung auf Cloud Run, jedes Event wird mit Pydantic geprüft.</li>
+      <li>Ungültige Nachrichten werden mit HTTP 200 bestätigt und verworfen. So entsteht keine Endlosschleife aus Wiederholungen.</li>
+      <li>Vorübergehende BigQuery-Fehler liefern HTTP 500, Pub/Sub wiederholt dann mit wachsenden Abständen.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Speicher</h3>
+        <ul class="">
+      <li>Tabelle <code>raw_events</code>, täglich partitioniert nach <code>event_timestamp</code> und geclustert nach <code>event_type</code> und <code>session_id</code>.</li>
+      <li>Typische Abfragen nach Zeitraum und Event-Typ lesen dadurch deutlich weniger Daten.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>dbt-Modelle</h3>
+        <ul class="">
+      <li><code>fct_events_5min</code>: Events, Umsatz, Sitzungen und Nutzer im 5-Minuten-Fenster.</li>
+      <li><code>fct_funnel_hourly</code>: Funnel pro Stunde, durchgehend mit <code>SAFE_DIVIDE</code> gegen Division durch null.</li>
+      <li><code>fct_session_conversions</code>: eine Zeile pro Sitzung, Kauf als Ja/Nein-Merkmal über <code>MAX(CASE WHEN ...)</code>.</li>
+      <li>Cloud Scheduler startet die Modelle alle fünf Minuten.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Infrastruktur</h3>
+        <ul class="">
+      <li>Alles per Terraform, dev und prd mit denselben Modulen, Remote State in Cloud Storage.</li>
+      <li>Cloud Run mit Health Check, Ressourcenlimits und Skalierung von 0 bis 10 Instanzen. Löschschutz für BigQuery in prd.</li>
+      <li>Drei Service Accounts mit minimalen Rechten: Producer, Consumer, Pub/Sub-Aufrufer.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Nächste Ausbaustufen</h3>
+        <ul class="">
+      <li>BigQuery Storage Write API für genau-einmal-Zustellung.</li>
+      <li>Elementary mit Slack-Benachrichtigung bei Schemaänderungen und veralteten Daten.</li>
+      <li>Artifact Registry für versionierte Container, Wiedergabe historischer Logs zum Nachladen.</li>
+    </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 <footer class="foot">
   <div class="wrap">
     <div>© 2026 tofia analytics · Berlin</div>
@@ -129,18 +206,13 @@
       <a href="../impressum.html">Impressum</a>
       <a href="../datenschutz.html">Datenschutz</a>
     </div>
+    <p class="foot__note">Alle genannten Marken und Logos gehören ihren jeweiligen Inhabern. Es besteht keine Partnerschaft und keine Empfehlung durch die genannten Unternehmen.</p>
   </div>
 </footer>
-<!-- Lightbox -->
-  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:1000; align-items:center; justify-content:center; cursor:zoom-out;" onclick="document.getElementById('lightbox').style.display='none'">
-    <img id="lightbox-img" src="../img/streaming-pipeline-architecture.png" alt="Architecture diagram" style="max-width:95vw; max-height:92vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.6);">
-  </div>
-
-  <script>
-    document.getElementById('arch-img').addEventListener('click', function() {
-      var lb = document.getElementById('lightbox');
-      lb.style.display = 'flex';
-    });
-  </script>
+<script>
+(function(){var el=document.getElementById("case");if(!el)return;
+if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){el.classList.add("in");io.disconnect();}});},{threshold:.3});io.observe(el);})();
+</script>
 </body>
 </html>

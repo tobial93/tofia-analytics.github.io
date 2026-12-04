@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>NYC Taxi Analytics Lakehouse | tofia analytics</title>
-<meta name="description" content="Case study: batch analytics lakehouse on Azure. Airflow orchestration, Databricks PySpark, Delta Lake medallion architecture, ADLS Gen2, Terraform.">
+<title>Fallstudie: NYC Taxi Lakehouse auf Azure | tofia analytics</title>
+<meta name="description" content="Eigenprojekt: Ein Lakehouse auf Azure macht aus monatlich 3 GB Taxi-Rohdaten automatisch zwei auswertbare Tabellen. Airflow, Databricks, Delta Lake, Terraform.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tofia analytics">
+<meta property="og:title" content="Fallstudie: NYC Taxi Lakehouse auf Azure">
+<meta property="og:description" content="Eigenprojekt: Ein Lakehouse auf Azure macht aus monatlich 3 GB Taxi-Rohdaten automatisch zwei auswertbare Tabellen. Airflow, Databricks, Delta Lake, Terraform.">
+<meta property="og:url" content="https://tofia-analytics.com/case-studies/nyc-taxi-lakehouse.html">
+<meta property="og:image" content="https://tofia-analytics.com/img/nyc-taxi-architecture.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tofia-analytics.com/case-studies/nyc-taxi-lakehouse.html">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 <header class="top">
@@ -23,105 +32,156 @@
     </nav>
   </div>
 </header>
-<main class="page cs"><div class="wrap wrap--wide">
-
-        <a href="../portfolio.html" style="font-size: 0.9rem;">&larr; Zurück zum Portfolio</a>
-
-        <h1 style="margin-top: 24px;">NYC Taxi Analytics Lakehouse</h1>
-
-        <div class="case-study__meta">
-          <span>Apache Airflow</span>
-          <span>Databricks</span>
-          <span>Delta Lake</span>
-          <span>Azure</span>
-          <span>PySpark</span>
-          <span>Terraform</span>
+<main>
+<section class="band band--alt">
+  <div class="wrap">
+    <a class="csx-back" href="../portfolio.html">← Portfolio</a>
+    <div class="band__head">
+      <p class="mono">Fallstudie · Eigenprojekt</p>
+      <h1 class="csx-h1">8 Millionen Taxifahrten im Monat, automatisch auswertbar.</h1>
+      <p>Ein Lakehouse auf Azure für den öffentlichen Datensatz der New Yorker Taxibehörde. Eigenprojekt, vollständig nachbaubar und Open Source.</p>
+    </div>
+    <div class="case" id="case">
+      <div class="case__main">
+        <div class="case__big" aria-label="Von 3 GB Rohdaten zu 2 auswertbaren Tabellen">
+          <span class="case__from">3 GB Rohdaten</span><span class="case__arrow" aria-hidden="true">→</span><span class="case__to">2 Tabellen</span>
         </div>
+        <p class="csx-lead">Jeden Monat kommt eine neue Datei mit rund 8 Millionen Fahrten. Daraus entstehen ohne Handarbeit zwei Tabellen, die ein BI-Tool direkt lesen kann.</p>
+      </div>
+      <div class="case__flow">
+        <svg viewBox="0 0 422 170" role="img" aria-label="Daten laufen von der Quelle über drei Schichten in ein BI-Tool.">
+          <rect class="node" x="0" y="80" width="70" height="40"/><text class="ntext" x="35" y="103.5" text-anchor="middle">TLC</text>
+          <text class="ncap" x="0" y="150">Quelle</text>
+          <path class="wire flowwire" pathLength="1" d="M70 100 H88"/>
+          <rect class="node" x="88" y="80" width="70" height="40"/><text class="ntext" x="123" y="103.5" text-anchor="middle">Bronze</text>
+          <text class="ncap" x="88" y="150">Roh</text>
+          <path class="wire flowwire" pathLength="1" d="M158 100 H176"/>
+          <rect class="node" x="176" y="80" width="70" height="40"/><text class="ntext" x="211" y="103.5" text-anchor="middle">Silver</text>
+          <text class="ncap" x="176" y="150">Sauber</text>
+          <path class="wire flowwire" pathLength="1" d="M246 100 H264"/>
+          <rect class="node node--fill" x="264" y="80" width="70" height="40"/><text class="ntext ntext--on" x="299" y="103.5" text-anchor="middle">Gold</text>
+          <text class="ncap" x="264" y="150">Kennzahlen</text>
+          <path class="wire flowwire" pathLength="1" d="M334 100 H352"/>
+          <rect class="node" x="352" y="80" width="70" height="40"/><text class="ntext" x="387" y="103.5" text-anchor="middle">BI</text>
+          <text class="ncap" x="352" y="150">Report</text>
+          <path class="wire wire--dash" d="M0 62 H334"/><text class="ncap" x="0" y="52">Airflow, jeden Monat</text>
+        </svg>
+      </div>
+      <dl class="case__facts">
+        <div><dt>8 Mio.</dt><dd>Fahrten pro Monatsdatei, rund 3 GB</dd></div>
+        <div><dt>3</dt><dd>Schichten: roh, bereinigt, auswertbar</dd></div>
+        <div><dt class="csx-word">Automatisch</dt><dd>Fehlende Monate werden selbst nachgeladen</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-        <table style="width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: 0.9rem;">
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Type</td>
-            <td style="padding: 8px 0;">Portfolio project, fully reproducible and open source</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Stack</td>
-            <td style="padding: 8px 0;">Apache Airflow, Azure Databricks, Delta Lake, ADLS Gen2, PySpark, Terraform</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 16px 8px 0; color: var(--text-light); white-space: nowrap;">Source</td>
-            <td style="padding: 8px 0;"><a href="https://github.com/tobial93/nyc-taxi-lakehouse" target="_blank">github.com/tobial93/nyc-taxi-lakehouse &rarr;</a></td>
-          </tr>
-        </table>
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Ausgangslage</p>
+      <h2>Viele Daten, aber nichts, womit ein BI-Tool arbeiten kann.</h2>
+    </div>
+    <p class="csx-text">Die New Yorker Taxi- und Limousinenbehörde (TLC) veröffentlicht jeden Monat eine Parquet-Datei mit allen Fahrten der gelben Taxis, zurück bis 2009. Jede Datei hat rund 3 GB und etwa 8 Millionen Zeilen. Als Archiv taugt das, für Auswertungen nicht: Das Schema ändert sich über die Jahre, es gibt keine Partitionierung und keine aufbereitete Schicht für ein BI-Tool.</p>
+    <p class="csx-text">Das Projekt zeigt, wie eine Batch-Pipeline aus Rohdaten verlässliche Tabellen für Dashboards macht. Genauso würde ich es mit den Daten eines Unternehmens angehen.</p>
+  </div>
+</section>
 
-        <figure style="margin: 0 0 40px;">
-          <img src="../img/nyc-taxi-architecture.png" alt="NYC Taxi Analytics Lakehouse architecture" class="lightbox-trigger" id="arch-img" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); cursor: zoom-in;">
-          <figcaption style="margin-top: 10px; font-size: 0.8rem; color: var(--text-light); text-align: center;">Architecture overview: Airflow orchestration, Bronze/Silver/Gold Delta Lake layers on Azure Databricks. Click to enlarge.</figcaption>
-        </figure>
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Vorgehen</p>
+      <h2>Jeden Monat dieselben Schritte, ohne Handarbeit.</h2>
+    </div>
+    <ul class="csx-list">
+      <li>Airflow prüft monatlich, ob die neue Datei veröffentlicht ist, und lädt sie direkt in Azure Data Lake Storage. Fehlende Monate holt es selbst nach.</li>
+      <li>Databricks verarbeitet die Daten in drei Schichten: Rohdaten unverändert ablegen (Bronze), bereinigen und prüfen (Silver), zu Kennzahlen verdichten (Gold).</li>
+      <li>Qualitätsregeln sortieren unplausible Fahrten aus, zum Beispiel negative Fahrpreise oder Fahrten, die enden, bevor sie beginnen. Wie viele Zeilen das betrifft, steht nach jedem Lauf im Protokoll.</li>
+      <li>Die gesamte Infrastruktur entsteht per Terraform, in einer Test- und einer Produktivumgebung.</li>
+    </ul>
+  </div>
+</section>
 
-        <h2>The Problem</h2>
-        <p>The NYC Taxi and Limousine Commission publishes monthly Parquet files covering every yellow taxi trip in New York City, going back to 2009. Each file is around 3 GB and contains roughly 8 million rows. Raw Parquet files are useful as a historical record but unwieldy for analysis: no consistent schema enforcement across years, no partitioning strategy, no aggregated layer ready for a BI tool.</p>
-        <p>This project builds a production-grade lakehouse on top of that public dataset, demonstrating how a real batch pipeline bridges raw open data and analytics-ready tables.</p>
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Ergebnis</p>
+      <h2>Zwei Tabellen, die jedes BI-Tool direkt lesen kann.</h2>
+    </div>
+    <ul class="csx-list">
+      <li><strong>Fahrten pro Stunde und Zone:</strong> Anzahl, Umsatz, Strecke, Dauer und Trinkgeld. Die Grundlage für Nachfrage- und Preis-Dashboards.</li>
+      <li><strong>Umsatz pro Tag und Zone:</strong> für Trends und Vergleiche mit Vorperioden.</li>
+      <li>Läufe lassen sich beliebig wiederholen, ohne doppelte Daten und ohne andere Monate zu berühren.</li>
+      <li>Schlägt ein Lauf fehl, bleibt keine halb geschriebene Tabelle zurück.</li>
+    </ul>
+    <p class="csx-cta"><a class="btn" href="https://github.com/tobial93/nyc-taxi-lakehouse" target="_blank" rel="noopener noreferrer">Code auf GitHub</a><a class="btn btn--line" href="../contact.html">Ähnliches Projekt besprechen</a></p>
+  </div>
+</section>
 
-        <h2>Architecture</h2>
-        <p>The pipeline follows the medallion pattern across three Delta Lake layers, orchestrated by Apache Airflow running locally in Docker Compose.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Orchestration</h3>
-        <p>The Airflow DAG <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">nyc_taxi_lakehouse</code> runs monthly with <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">catchup=True</code>, so a fresh deployment automatically backfills all missing months. A <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">ShortCircuitOperator</code> checks whether the NYC TLC has published the file for that month before proceeding, which handles the typical one-month publication lag without failing the run. A Python operator then streams the Parquet download directly into ADLS Gen2, avoiding any disk bottleneck on the Airflow host.</p>
-        <p>The three Databricks jobs are triggered via <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">DatabricksRunNowOperator</code>, passing <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">year</code> and <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">month</code> as notebook parameters so each job processes only its own partition.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Bronze Layer</h3>
-        <p>The raw Parquet file lands in <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">bronze/raw/{year}/{month}/</code> and is registered as a partitioned Delta table. This layer is append-only and never modified — it serves as the reprocessing source of truth if any downstream job needs to be rerun from scratch.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Silver Layer</h3>
-        <p>The PySpark cleaning job enforces a consistent snake_case schema (renaming fields like <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">VendorID</code> to <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">vendor_id</code>), derives <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">trip_duration_minutes</code>, and applies a set of quality filters:</p>
-        <ul>
-          <li>Distance between 0 and 200 miles</li>
-          <li>Fare between $0 and $1,000</li>
-          <li>Pickup strictly before dropoff</li>
-          <li>Duration between 0 and 300 minutes</li>
-          <li>Trips scoped to the expected calendar month</li>
-        </ul>
-        <p>Row counts before and after filtering are logged per run so retention rates are visible in the Airflow task logs without needing a separate monitoring tool.</p>
-
-        <h3 style="font-size: 1rem; margin: 24px 0 8px;">Gold Layer</h3>
-        <p>Two fact tables are produced from Silver:</p>
-        <ul>
-          <li><strong>fct_trips_hourly:</strong> trip volume, average fare, average distance, average duration, total revenue, and average tip — grouped by pickup hour and taxi zone. The primary feed for demand and pricing dashboards.</li>
-          <li><strong>fct_revenue_daily:</strong> daily totals by zone — trip count, total revenue, total fares, total tips, and average trip duration. Used for trend and period-over-period reporting.</li>
-        </ul>
-        <p>Both tables use Delta's <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">replaceWhere</code> on the year/month partition, making reruns fully idempotent without touching other partitions.</p>
-
-        <h2>Why Delta Lake</h2>
-        <p>Delta Lake brings three things that plain Parquet cannot: ACID transactions (so a failed job never leaves a partially written partition), time travel (any prior version of a Gold table is queryable via <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">VERSION AS OF</code>), and schema enforcement that catches upstream changes before they silently corrupt downstream tables. For a monthly pipeline where a bad run might only surface during the next BI refresh, these guarantees matter.</p>
-
-        <h2>Infrastructure</h2>
-        <p>Everything is Terraform-managed across dev and prd environments. Key resources:</p>
-        <ul>
-          <li>ADLS Gen2 storage account with hierarchical namespace and four containers: bronze, silver, gold, tfstate</li>
-          <li>Azure Databricks workspace (Premium SKU) with an autoscaling cluster (1 to 4 nodes, Standard_DS3_v2, 20-minute auto-termination)</li>
-          <li>Service principal with Storage Blob Data Contributor role, credentials stored in a Databricks secret scope so notebooks never handle plaintext keys</li>
-          <li>Databricks notebooks uploaded and registered as jobs — Terraform outputs the job IDs directly, which are set as Airflow Variables after apply</li>
-          <li>Azure Blob backend for remote Terraform state</li>
-        </ul>
-
-        <h2>Testing</h2>
-        <p>The Silver quality filter logic is unit-tested with PySpark in local mode. Each filter rule has a dedicated test that constructs a minimal DataFrame, applies the transformation, and asserts the expected row count and derived values. This makes it straightforward to validate filter changes without running a full Databricks job.</p>
-
-        <h2>Production Enhancements</h2>
-        <ul>
-          <li>Replace service principal with Azure Managed Identity for Databricks authentication, eliminating secret rotation entirely</li>
-          <li>Add weekly <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">OPTIMIZE</code> and <code style="background: var(--bg-light); padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">VACUUM</code> Airflow tasks to compact small files and reclaim storage</li>
-          <li>Wire Great Expectations for automated data quality reports on Gold tables</li>
-          <li>Enable Unity Catalog for fine-grained table-level access control across teams</li>
-          <li>Add a Databricks SQL warehouse for direct BI tool connectivity without exporting data</li>
-        </ul>
-
-        <div style="margin-top: 48px; text-align: center;">
-          <a href="https://github.com/tobial93/nyc-taxi-lakehouse" target="_blank" class="btn">Code auf GitHub</a>
-          <a href="../contact.html" class="btn btn--line">Ähnliches Projekt besprechen</a>
-        </div>
-
-      </div></main>
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="band__head">
+      <p class="mono">Technik im Detail</p>
+      <h2>Für alle, die es genau wissen wollen.</h2>
+    </div>
+    <figure class="csx-fig">
+      <a href="../img/nyc-taxi-architecture.png" target="_blank" rel="noopener"><img src="../img/nyc-taxi-architecture.png" alt="Architektur des NYC Taxi Lakehouse: Airflow-Orchestrierung, Bronze-, Silver- und Gold-Schicht auf Azure Databricks" loading="lazy" width="1596" height="833"></a>
+      <figcaption>Architektur: Airflow steuert, Databricks verarbeitet, Delta Lake speichert · Klicken zum Vergrößern</figcaption>
+    </figure>
+    <div class="techs"><span class="tech">Apache Airflow</span><span class="tech">Databricks</span><span class="tech">Delta Lake</span><span class="tech">ADLS Gen2</span><span class="tech">PySpark</span><span class="tech">Terraform</span></div>
+    <div class="csx-tech">
+      <div>
+        <h3>Orchestrierung</h3>
+        <ul class="">
+      <li>DAG <code>nyc_taxi_lakehouse</code>, monatlich mit <code>catchup=True</code>: Eine neue Umgebung lädt alle fehlenden Monate selbst nach.</li>
+      <li>Ein <code>ShortCircuitOperator</code> prüft vorher, ob die TLC die Datei schon veröffentlicht hat (meist rund einen Monat Verzug). So schlägt kein Lauf fehl.</li>
+      <li>Der Download wird direkt nach ADLS Gen2 gestreamt, ohne Zwischenspeicher auf dem Airflow-Host.</li>
+      <li>Die drei Databricks-Jobs starten per <code>DatabricksRunNowOperator</code> mit <code>year</code> und <code>month</code>, jeder Job verarbeitet nur seine Partition.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Datenschichten</h3>
+        <ul class="">
+      <li><strong>Bronze:</strong> Rohdatei als partitionierte Delta-Tabelle, nur anhängend, nie verändert. Quelle für jede Neuverarbeitung.</li>
+      <li><strong>Silver:</strong> einheitliches snake_case-Schema, abgeleitete Fahrtdauer und Filter: Strecke 0 bis 200 Meilen, Fahrpreis 0 bis 1.000 $, Abholung vor Ankunft, Dauer 0 bis 300 Minuten, richtiger Kalendermonat.</li>
+      <li><strong>Gold:</strong> <code>fct_trips_hourly</code> und <code>fct_revenue_daily</code>, geschrieben mit <code>replaceWhere</code> je Monat. Dadurch sind Wiederholungen idempotent.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Warum Delta Lake</h3>
+        <ul class="">
+      <li>ACID-Transaktionen: Ein abgebrochener Job hinterlässt keine halbe Partition.</li>
+      <li>Time Travel: Jede frühere Version einer Gold-Tabelle ist per <code>VERSION AS OF</code> abfragbar.</li>
+      <li>Schema Enforcement fängt Änderungen der Quelle ab, bevor sie nachgelagerte Tabellen verfälschen.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Infrastruktur</h3>
+        <ul class="">
+      <li>Alles per Terraform, Umgebungen dev und prd, Remote State im Azure Blob Storage.</li>
+      <li>ADLS Gen2 mit hierarchischem Namespace und den Containern bronze, silver, gold, tfstate.</li>
+      <li>Databricks-Workspace (Premium) mit Autoscaling von 1 bis 4 Knoten und Abschaltung nach 20 Minuten Leerlauf.</li>
+      <li>Service Principal mit Speicherrechten, Zugangsdaten im Databricks Secret Scope. Terraform gibt die Job-IDs für Airflow aus.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Tests</h3>
+        <ul class="">
+      <li>Die Filterregeln der Silver-Schicht sind mit PySpark im lokalen Modus getestet, ein Test pro Regel. So lassen sich Änderungen prüfen, ohne einen Databricks-Job zu starten.</li>
+    </ul>
+      </div>
+      <div>
+        <h3>Nächste Ausbaustufen</h3>
+        <ul class="">
+      <li>Managed Identity statt Service Principal, damit keine Secrets mehr rotiert werden müssen.</li>
+      <li>Wöchentliches <code>OPTIMIZE</code> und <code>VACUUM</code> gegen viele kleine Dateien.</li>
+      <li>Great Expectations für Qualitätsberichte, Unity Catalog für Zugriffsrechte, ein SQL Warehouse für BI-Tools.</li>
+    </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 <footer class="foot">
   <div class="wrap">
     <div>© 2026 tofia analytics · Berlin</div>
@@ -135,21 +195,13 @@
       <a href="../impressum.html">Impressum</a>
       <a href="../datenschutz.html">Datenschutz</a>
     </div>
+    <p class="foot__note">Alle genannten Marken und Logos gehören ihren jeweiligen Inhabern. Es besteht keine Partnerschaft und keine Empfehlung durch die genannten Unternehmen.</p>
   </div>
 </footer>
-<!-- Lightbox -->
-  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:1000; align-items:center; justify-content:center; cursor:zoom-out;" onclick="this.style.display='none'">
-    <img id="lightbox-img" src="" alt="" style="max-width:95vw; max-height:92vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.6);">
-  </div>
-
-  <script>
-    document.querySelectorAll('.lightbox-trigger').forEach(function(img) {
-      img.addEventListener('click', function() {
-        document.getElementById('lightbox-img').src = this.src;
-        document.getElementById('lightbox-img').alt = this.alt;
-        document.getElementById('lightbox').style.display = 'flex';
-      });
-    });
-  </script>
+<script>
+(function(){var el=document.getElementById("case");if(!el)return;
+if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){el.classList.add("in");io.disconnect();}});},{threshold:.3});io.observe(el);})();
+</script>
 </body>
 </html>
