@@ -1,6 +1,7 @@
 import { evaluate, areaRows, esc, fmt } from "./validate.js";
 
-const CAL = "https://cal.com/tobias-lewen-nzmbl3/15min";
+// Buchungsseite (Google Kalender), laesst sich nicht per Link vorausfuellen
+const BOOKING = "https://calendar.app.google/CpBCUc323zHnJrgx5";
 const CONTACT = "tobias@tofia-analytics.com";
 const SITE = "https://tofia-analytics.com";
 const REPLY_TIME = "in der Regel innerhalb von zwei Werktagen";
@@ -12,13 +13,6 @@ function wantsAudit(ev) {
 
 function lowestArea(ev) {
   return ev.areas.reduce((m, a) => (a.score < m.score ? a : m), ev.areas[0]);
-}
-
-export function calUrl(data) {
-  const p = [];
-  if (data.name) p.push("name=" + encodeURIComponent(data.name));
-  p.push("email=" + encodeURIComponent(data.email));
-  return CAL + "?" + p.join("&");
 }
 
 // Logo (Punktraster) als Tabelle statt Bild: funktioniert in jedem Mailprogramm, auch wenn Bilder blockiert sind.
@@ -36,7 +30,7 @@ export function buildCustomerMail(data) {
   const ev = evaluate(data.scores);
   const audit = wantsAudit(ev);
   const cta = audit ? "Audit besprechen" : "Erstgespräch buchen";
-  const link = calUrl(data);
+  const link = BOOKING;
   const hebel = lowestArea(ev);
   const greeting = data.name ? `Guten Tag ${data.name},` : "Guten Tag,";
   const subject = `Ihr Health Check: ${ev.level} (${fmt(ev.total)} von 15 Punkten)`;

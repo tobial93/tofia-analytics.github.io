@@ -84,7 +84,8 @@
     "Betreiben": "ab 1.500 € im Monat"
   };
 
-  var CAL = "https://cal.com/tobias-lewen-nzmbl3/15min";
+  // Buchungsseite (Google Kalender). Sie laesst sich nicht per Link vorausfuellen, daher keine Parameter.
+  var BOOKING = "https://calendar.app.google/CpBCUc323zHnJrgx5";
   var MAIL = "tobias@tofia-analytics.com";
 
   // Adresse des Workers fuer Stufe 2. Leer lassen, solange der Worker nicht eingerichtet ist:
@@ -284,19 +285,14 @@
         : "Sprechen wir 15 Minuten darüber, welche Lücken sich für Sie lohnen, anzugehen. Ein Audit ist optional.";
     rec.appendChild(el("p", "", recText));
     var notes = summaryText(total, level);
-    var calUrl = CAL + "?notes=" + encodeURIComponent(notes);
-    if (detailed && ctx) {
-      if (ctx.name) calUrl += "&name=" + encodeURIComponent(ctx.name);
-      if (ctx.email) calUrl += "&email=" + encodeURIComponent(ctx.email);
-    }
     var actions = el("div", "hc__actions");
     var cal = el("a", "btn", "Erstgespräch buchen");
-    cal.href = calUrl; cal.target = "_blank"; cal.rel = "noopener noreferrer";
+    cal.href = BOOKING; cal.target = "_blank"; cal.rel = "noopener noreferrer";
     var mail = el("a", "btn btn--line", "Ergebnis per E-Mail senden");
     mail.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Health Check Ergebnis") + "&body=" + encodeURIComponent(notes + "\n\nIhr Name / Unternehmen:\n");
     actions.appendChild(cal); actions.appendChild(mail);
     rec.appendChild(actions);
-    rec.appendChild(el("p", "hc__fine", "Beim Buchen wird das Ergebnis in das Notizfeld des Termins übernommen. Sie können es dort vor dem Absenden ändern oder löschen."));
+    rec.appendChild(el("p", "hc__fine", "Tipp: Nennen Sie bei der Buchung kurz Ihr Ergebnis (" + level.name + ", " + fmt(total) + " von 15 Punkten). Dann kann ich mich auf das Gespräch vorbereiten."));
     box.appendChild(rec);
 
     if (!detailed && ENDPOINT) {

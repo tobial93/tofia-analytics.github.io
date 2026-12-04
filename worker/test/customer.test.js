@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validate } from "../src/validate.js";
-import { buildCustomerMail, calUrl } from "../src/customer.js";
+import { buildCustomerMail } from "../src/customer.js";
 import worker from "../src/index.js";
 
 const payload = (scores, ctx = {}) => ({
@@ -26,13 +26,12 @@ test("Kundenmail: niedriger Wert empfiehlt Audit, Anrede ohne Namen", () => {
   assert.ok(m.text.includes("Audit besprechen"));
 });
 
-test("Kundenmail: Name wird maskiert, Cal-Link kodiert, keine Gedankenstriche", () => {
+test("Kundenmail: Name wird maskiert, Buchungslink enthalten, keine Gedankenstriche", () => {
   const d = data(low, { name: "<b>X</b> & Y" });
   const m = buildCustomerMail(d);
   assert.ok(!m.html.includes("<b>X"));
   assert.ok(m.html.includes("&lt;b&gt;X&lt;/b&gt; &amp; Y"));
-  assert.ok(calUrl(d).includes("name=%3Cb%3EX%3C%2Fb%3E%20%26%20Y"));
-  assert.ok(calUrl(d).includes("email=kunde%40firma.de"));
+  assert.ok(m.html.includes("https://calendar.app.google/CpBCUc323zHnJrgx5") && m.text.includes("https://calendar.app.google/CpBCUc323zHnJrgx5"));
   assert.ok(!m.text.includes("—") && !m.html.includes("—"));
 });
 
